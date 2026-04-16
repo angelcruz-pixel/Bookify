@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Categorías · Menú Interactivo</title>
+  <!-- Fuente suave & estilo limpio, similar a un diseño Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconos (opcional, pero mejora la experiencia) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f5f3f0;  /* fondo neutro, como papel */
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 20px;
+    }
+
+    /* tarjeta contenedora – simula un panel lateral de Figma */
+    .categorias-card {
+      max-width: 360px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.12), 0 8px 16px -6px rgba(0, 0, 0, 0.05);
+      padding: 24px 16px 28px 20px;
+      transition: all 0.2s ease;
+      border: 1px solid #f0ece7;
+    }
+
+    /* título principal: CATEGORÍAS (exactamente como en la imagen) */
+    .categorias-titulo {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1e1b1a;
+      margin-bottom: 28px;
+      padding-left: 8px;
+      border-left: 6px solid #c3512b;  /* detalle cálido tipo librería */
+      line-height: 1.2;
+    }
+
+    /* lista principal sin viñetas */
+    .lista-categorias {
+      list-style: none;
+    }
+
+    /* cada categoría principal */
+    .cat-item {
+      margin-bottom: 6px;
+    }
+
+    /* botón / cabecera de categoría */
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 12px 14px 18px;
+      background: transparent;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: #2b2523;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .cat-header:hover {
+      background: #faf7f4;
+    }
+
+    .cat-header:active {
+      background: #f1ebe6;
+      transform: scale(0.99);
+    }
+
+    /* nombre de la categoría */
+    .cat-nombre {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ícono de libro / marcador (sutil) */
+    .cat-icono {
+      color: #b55b3e;
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    /* flecha indicadora (abierta/cerrada) */
+    .flecha {
+      font-size: 1rem;
+      color: #8b7a6e;
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    .cat-item.abierto .flecha {
+      transform: rotate(90deg);
+    }
+
+    /* sublista (oculta por defecto) */
+    .subcategorias {
+      list-style: none;
+      margin-left: 44px;  /* alineado con el texto, debajo del nombre */
+      margin-top: 6px;
+      margin-bottom: 8px;
+      padding-right: 8px;
+      display: none;
+      border-left: 2px dashed #d9cfc6;
+      padding-left: 18px;
+    }
+
+    .cat-item.abierto .subcategorias {
+      display: block;
+    }
+
+    /* cada subcategoría (placeholder) */
+    .sub-item {
+      padding: 10px 12px 10px 16px;
+      font-size: 0.98rem;
+      color: #4f4440;
+      border-radius: 30px;
+      margin: 4px 0;
+      transition: background 0.15s;
+      cursor: default;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sub-item i {
+      font-size: 0.7rem;
+      color: #b55b3e;
+      opacity: 0.7;
+    }
+
+    .sub-item:hover {
+      background: #fefbf9;
+      color: #1e1b1a;
+    }
+
+    /* separador visual opcional (solo estética) */
+    .separador-sutil {
+      margin: 8px 0 4px;
+      height: 1px;
+      background: linear-gradient(90deg, #e2d9d2, transparent);
+    }
+
+    /* pequeño detalle: el guion '-' en subcategorías vacías (como en la imagen) */
+    .guion-placeholder {
+      color: #a28e80;
+      font-weight: 300;
+      margin-left: 8px;
+    }
+
+    /* adaptación para la última categoría "AUTOAYUDA Y" */
+    .ultima-cat .cat-nombre {
+      font-style: normal;
+    }
+
+    /* ajustes móvil */
+    @media (max-width: 420px) {
+      .categorias-card {
+        padding: 20px 12px 20px 16px;
+        border-radius: 24px;
+      }
+      .categorias-titulo {
+        font-size: 1.7rem;
+      }
+      .cat-header {
+        padding: 12px 8px 12px 14px;
+      }
+    }
+
+    /* simulación exacta de la imagen: subcategorías con guiones vacíos (pero interactivas) */
+    .sub-vacio {
+      opacity: 0.75;
+      font-style: italic;
+      color: #7b6b60;
+    }
+
+    /* clase para el último ítem "AUTOAYUDA Y" */
+    .ajuste-autoayuda {
+      /* nada especial, pero se respeta el texto */
+    }
+  </style>
+</head>
+<body>
+<div class="categorias-card">
+  <div class="categorias-titulo">CATEGORÍAS</div>
+
+  <ul class="lista-categorias">
+    <!-- NOVEDADES -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-sparkle cat-icono" style="font-size: 1.1rem;"></i>
+          NOVEDADES
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Lanzamientos de la semana</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Próximamente</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> (más novedades)</li>
+      </ul>
+    </li>
+
+    <!-- MÁS VENDIDOS -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-fire cat-icono"></i>
+          MÁS VENDIDOS
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Ficción</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> No ficción</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> Top 10</li>
+      </ul>
+    </li>
+
+    <!-- EDICIÓN DE BOLSILLO -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-book-open cat-icono"></i>
+          EDICIÓN DE BOLSILLO
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Clásicos</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Contemporáneo</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> (ver todos)</li>
+      </ul>
+    </li>
+
+    <!-- ORGULLO DE MI TIERRA -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-tree cat-icono"></i>
+          ORGULLO DE MI TIERRA
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Autores locales</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Historia y cultura</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> recomendados</li>
+      </ul>
+    </li>
+
+    <!-- OFERTAS💥 -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-tag cat-icono"></i>
+          OFERTAS💥
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> 2x1</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Liquidación</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> ofertas flash</li>
+      </ul>
+    </li>
+
+    <!-- ESTUCHES -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-gift cat-icono"></i>
+          ESTUCHES
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Colecciones</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Ediciones especiales</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> estuches infantiles</li>
+      </ul>
+    </li>
+
+    <!-- COMICS -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-mask cat-icono"></i>
+          COMICS
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Superhéroes</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Manga</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> novela gráfica</li>
+      </ul>
+    </li>
+
+    <!-- LETRAS -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-feather-alt cat-icono"></i>
+          LETRAS
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Poesía</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Ensayo</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> narrativa breve</li>
+      </ul>
+    </li>
+
+    <!-- HUMANIDADES -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-landmark cat-icono"></i>
+          HUMANIDADES
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Filosofía</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Historia</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> ciencias sociales</li>
+      </ul>
+    </li>
+
+    <!-- LIBROS DOMINICANOS -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-flag cat-icono"></i>
+          LIBROS DOMINICANOS
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Narrativa RD</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Historia dominicana</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> autores emergentes</li>
+      </ul>
+    </li>
+
+    <!-- BELLAS ARTES -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-palette cat-icono"></i>
+          BELLAS ARTES
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Pintura</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Escultura</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> arquitectura</li>
+      </ul>
+    </li>
+
+    <!-- BIBLÍAS -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-church cat-icono"></i>
+          BIBLÍAS
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Ediciones de estudio</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Infantiles</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> devocionales</li>
+      </ul>
+    </li>
+
+    <!-- INFANTILES Y JUVENILES -->
+    <li class="cat-item">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-child cat-icono"></i>
+          INFANTILES Y JUVENILES
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> 0-3 años</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> 4-8 años</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Juvenil (12+)</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> álbumes ilustrados</li>
+      </ul>
+    </li>
+
+    <!-- AUTOAYUDA Y  (exactamente como en la imagen, con "Y" y el guion) -->
+    <li class="cat-item ultima-cat">
+      <button class="cat-header" aria-expanded="false">
+        <span class="cat-nombre">
+          <i class="fas fa-heart cat-icono"></i>
+          AUTOAYUDA Y
+        </span>
+        <i class="fas fa-chevron-right flecha"></i>
+      </button>
+      <ul class="subcategorias">
+        <!-- reflejamos el guion vacío del original, pero añadimos contenido sugerido -->
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Desarrollo personal</li>
+        <li class="sub-item"><i class="fas fa-circle" style="font-size: 0.4rem;"></i> Psicología positiva</li>
+        <li class="sub-item sub-vacio"><i class="fas fa-minus"></i> <span class="guion-placeholder">—</span> (y más…)</li>
+      </ul>
+    </li>
+  </ul>
+  
+  <!-- pequeño guiño a la imagen: línea final sutil -->
+  <div style="margin-top: 16px; opacity: 0.5; text-align: right; font-size: 0.7rem; color: #b1a095; letter-spacing: 1px;">
+    <i class="fas fa-chevron-down" style="margin-right: 6px;"></i>explora
+  </div>
+</div>
+
+<!-- JavaScript INTERACTIVO: acordeón (abrir/cerrar categorías) -->
+<script>
+  (function() {
+    'use strict';
+
+    // Seleccionamos todos los botones de cabecera (cat-header)
+    const headers = document.querySelectorAll('.cat-header');
+
+    function toggleCategory(header) {
+      const parentItem = header.closest('.cat-item');
+      if (!parentItem) return;
+
+      // Alternar clase 'abierto' en el li padre
+      parentItem.classList.toggle('abierto');
+
+      // Actualizar aria-expanded
+      const isExpanded = parentItem.classList.contains('abierto');
+      header.setAttribute('aria-expanded', isExpanded);
+    }
+
+    // Añadir evento click a cada header
+    headers.forEach(header => {
+      header.addEventListener('click', function(e) {
+        e.stopPropagation();  // evitar burbujeo
+        toggleCategory(this);
+      });
+    });
+
+    // Opcional: permitir que al hacer click en subcategorías no cierre el acordeón
+    // (no hace falta, pero evitamos propagación accidental)
+    const subItems = document.querySelectorAll('.sub-item');
+    subItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Aquí podrías añadir más interactividad, como seleccionar subcategoría.
+        // Por ahora solo evita que se cierre.
+      });
+    });
+
+    // Pequeño detalle: si quieres que al cargar la página alguna categoría esté abierta por defecto
+    // (opcional). Lo dejamos cerrado para que se vea limpio como la imagen.
+    // Pero podemos abrir "NOVEDADES" para mostrar funcionalidad:
+    const primerItem = document.querySelector('.cat-item');
+    if (primerItem) {
+      // Descomenta la siguiente línea si deseas que NOVEDADES aparezca abierta al inicio.
+      // primerItem.classList.add('abierto');
+      // primerItem.querySelector('.cat-header').setAttribute('aria-expanded', 'true');
+    }
+
+    // Si el usuario prefiere que al hacer clic fuera no pase nada, ya está controlado.
+    // También añadimos soporte para teclado: Enter o Space activan el botón.
+    headers.forEach(btn => {
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCategory(btn);
+        }
+      });
+    });
+
+  })();
+</script>
+
+<!-- Nota: el diseño respeta el listado original, incluyendo el "-" vacío representado con un guion.
+     La interactividad es limpia, con animación de flecha y despliegue suave. -->
+</body>
+</html>
